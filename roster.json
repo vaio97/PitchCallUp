@@ -1,0 +1,33 @@
+{
+  "giocatori": [
+    { "nome": "Mattia", "cognome": "Geminiani", "ruolo": "Portiere" },
+	{ "nome": "Enrico", "cognome": "Ventrucci", "ruolo": "Portiere" },
+    { "nome": "Mattia", "cognome": "Alessandri", "ruolo": "Difensore" },
+	{ "nome": "Marco", "cognome": "Ciancio", "ruolo": "Difensore" },
+	{ "nome": "Enrico", "cognome": "Cicognani", "ruolo": "Difensore" },
+	{ "nome": "Gianluca", "cognome": "Labbate", "ruolo": "Difensore" },
+	{ "nome": "Simone", "cognome": "Longo", "ruolo": "Difensore" },
+	{ "nome": "Matteo", "cognome": "Loroni", "ruolo": "Difensore" },
+	{ "nome": "Romario", "cognome": "Luta", "ruolo": "Difensore" },
+	{ "nome": "Alexandru", "cognome": "Mantu", "ruolo": "Difensore" },
+	{ "nome": "Nicola", "cognome": "Moschetti", "ruolo": "Difensore" },
+	{ "nome": "Lorenzo", "cognome": "Palmieri", "ruolo": "Difensore" },
+	{ "nome": "Giacomo", "cognome": "Siroli", "ruolo": "Difensore" },
+	{ "nome": "Enrico", "cognome": "Magi", "ruolo": "Difensore" },
+    { "nome": "Simone", "cognome": "Pavirani", "ruolo": "Centrocampista" },
+	{ "nome": "Luca", "cognome": "Basini", "ruolo": "Centrocampista" },
+	{ "nome": "Elia", "cognome": "Massa", "ruolo": "Centrocampista" },
+	{ "nome": "Simone", "cognome": "Monastero", "ruolo": "Centrocampista" },
+	{ "nome": "Matteo", "cognome": "Palmieri", "ruolo": "Centrocampista" },
+	{ "nome": "Michele", "cognome": "Senni", "ruolo": "Centrocampista" },
+	{ "nome": "Andrea", "cognome": "Vaienti", "ruolo": "Centrocampista" },
+	{ "nome": "Alessandro", "cognome": "Olivastri", "ruolo": "Centrocampista" },
+    { "nome": "Leonardo", "cognome": "Giuliani", "ruolo": "Attaccante" },
+	{ "nome": "Diego", "cognome": "Aguzzoni", "ruolo": "Attaccante" },
+	{ "nome": "Giovanni", "cognome": "Lecce", "ruolo": "Attaccante" },
+	{ "nome": "Nicola", "cognome": "Tommasini", "ruolo": "Attaccante" },
+	{ "nome": "Francesco", "cognome": "Viroli", "ruolo": "Attaccante" },
+	{ "nome": "Pietro", "cognome": "Zoffoli", "ruolo": "Attaccante" },
+	{ "nome": "Federico", "cognome": "Palumbo", "ruolo": "Attaccante" }
+  ]
+}

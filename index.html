@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Convocazioni</title>
+<meta name="theme-color" content="#042c94">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Convocazioni">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="config.js"></script>
+<style>
+:root{--p:#042c94;--s:#ecd414;--bg:#eef1f6;--ink:#14213d;--mut:#66728c;--line:#dce1ec;--nav:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--p);color:#fff;border-bottom:4px solid var(--s)}
+header img{width:46px;height:46px;object-fit:contain}
+header b{display:block;font-size:19px;line-height:1.15}
+header span{font-size:13px;opacity:.8}
+main{max-width:560px;margin:0 auto;padding:14px}
+section{display:none}
+section.on{display:block}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:17px;color:var(--p)}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.hd small{color:var(--mut);font-size:14px}
+label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}
+label i{font-weight:400;font-style:normal;color:var(--mut)}
+input[type=text],input[type=date],input[type=time],select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--s);outline-offset:1px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-weight:600;padding:12px;border:0;background:#fff;color:var(--ink)}
+.seg button.on{background:var(--p);color:#fff}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 16px;background:var(--p);color:#fff;margin-top:12px}
+.btn.alt{background:#e4e9f3;color:var(--ink)}
+.btn.warn{background:#fde8e8;color:#9b1c1c}
+.mini{font:inherit;border:0;background:none;padding:8px 10px;font-size:18px}
+.rh{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--mut)}
+.pl{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);min-height:48px}
+.pl:last-child{border-bottom:0}
+.pl input{width:22px;height:22px;accent-color:var(--p);flex:none}
+.mut,.empty{color:var(--mut);font-size:14px}
+.hint{margin:6px 2px 0}
+.act{position:sticky;bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom));z-index:4}
+.act .btn{background:var(--s);color:#1a1a1a;box-shadow:0 4px 14px #0003}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--p);box-shadow:inset 0 3px 0 var(--p)}
+#modal{position:fixed;inset:0;z-index:20;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+#modal img{max-width:100%;max-height:68vh;border-radius:8px}
+#modal p{margin:0;color:#fff;font-size:13px;text-align:center;opacity:.85}
+#modal .btn{max-width:360px;margin-top:0}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 90px);transform:translateX(-50%);background:#14213d;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<header><img id="logo" alt=""><div><b id="tn"></b><span>Convocazioni</span></div></header>
+
+<main>
+<section id="t-conv" class="on">
+  <div class="card">
+    <h2>Partita</h2>
+    <label for="f-av">Avversario</label>
+    <input id="f-av" type="text" data-k="avversario" autocomplete="off" placeholder="Es. Polisportiva Rossi">
+    <label for="f-data">Data</label>
+    <input id="f-data" type="date" data-k="data">
+    <div class="row">
+      <div><label for="f-rit">Ritrovo</label><input id="f-rit" type="time" data-k="ritrovo"></div>
+      <div><label for="f-ini">Inizio partita</label><input id="f-ini" type="time" data-k="inizio"></div>
+    </div>
+    <label>Dove si gioca</label>
+    <div class="seg"><button type="button" data-l="casa">In casa</button><button type="button" data-l="fuori">Fuori casa</button></div>
+    <label for="f-ind">Indirizzo del campo <i>(facoltativo)</i></label>
+    <input id="f-ind" type="text" data-k="indirizzo" autocomplete="off" placeholder="Via, numero, città">
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>Convocati</h2><small><b id="cnt">0</b> selezionati</small></div>
+    <div id="plist"></div>
+  </div>
+
+  <div class="act"><button class="btn" id="gen">Crea immagine</button></div>
+  <button class="btn alt" id="newc">Nuova convocazione</button>
+</section>
+
+<section id="t-rosa">
+  <div class="card">
+    <h2 id="pf-t">Aggiungi giocatore</h2>
+    <form id="pf" autocomplete="off">
+      <div class="row">
+        <div><label for="p-n">Nome</label><input id="p-n" type="text" required></div>
+        <div><label for="p-c">Cognome</label><input id="p-c" type="text" required></div>
+      </div>
+      <label for="p-r">Ruolo</label>
+      <select id="p-r"></select>
+      <button class="btn" id="pf-ok" type="submit">Aggiungi alla rosa</button>
+      <button class="btn alt" id="pf-no" type="button" hidden>Annulla modifica</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="hd"><h2>Rosa</h2><small><b id="rcnt">0</b> giocatori</small></div>
+    <div id="rlist"></div>
+  </div>
+</section>
+
+<section id="t-set">
+  <div class="card">
+    <h2>Rosa</h2>
+    <button class="btn" id="loadr" type="button">Carica rosa aggiornata</button>
+    <p class="mut hint">Scarica la rosa dal file roster.json del sito. Serve la connessione.</p>
+    <button class="btn alt" id="saver" type="button">Salva rosa su file</button>
+    <p class="mut hint">Scarica un file con la rosa attuale, da tenere come copia.</p>
+    <label class="btn alt" for="loadf" style="margin-bottom:0">Carica rosa da file</label>
+    <input id="loadf" type="file" accept="application/json,.json" hidden>
+    <p class="mut hint">Ripristina la rosa da un file scaricato con “Salva rosa su file”.</p>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button class="on" data-t="conv"><span>📋</span>Convocazione</button>
+  <button data-t="rosa"><span>👥</span>Rosa</button>
+  <button data-t="set"><span>⚙️</span>Impostazioni</button>
+</nav>
+
+<div id="modal">
+  <img id="prev" alt="Anteprima della convocazione">
+  <a class="btn" id="dl" href="#">Scarica immagine</a>
+  <button class="btn alt" id="close" style="max-width:360px;margin-top:0">Chiudi</button>
+  <p>Se il download non parte, tieni premuto sull’immagine e scegli “Salva”.</p>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const C = window.TEAM_CONFIG;
+const KEY = 'convocazioni:v1';
+const RUOLI = ['Portiere', 'Difensore', 'Centrocampista', 'Attaccante'];
+const PLUR = r => r.slice(0, -1) + 'i';
+const AB = { Portiere: 'POR', Difensore: 'DIF', Centrocampista: 'CEN', Attaccante: 'ATT' };
+const emptyMatch = () => ({ avversario: '', data: '', ritrovo: '', inizio: '', luogo: 'casa', indirizzo: '', convocati: [] });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+/* ---- Dati: tutto l'accesso a localStorage passa da qui ---- */
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.roster)) return { roster: s.roster, match: { ...emptyMatch(), ...s.match } };
+  } catch (e) {}
+  return { roster: [], match: emptyMatch() };
+}
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Impossibile salvare i dati'); }
+}
+let state = loadState();
+navigator.storage && navigator.storage.persist && navigator.storage.persist();
+
+/* ---- Utilità UI ---- */
+let tt;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => e.style.display = 'none', 2600); }
+const sorted = () => [...state.roster].sort((a, b) =>
+  RUOLI.indexOf(a.ruolo) - RUOLI.indexOf(b.ruolo) || a.cognome.localeCompare(b.cognome, 'it') || a.nome.localeCompare(b.nome, 'it'));
+const selected = () => sorted().filter(p => state.match.convocati.includes(p.id));
+
+/* ---- Tema dalla configurazione ---- */
+document.documentElement.style.setProperty('--p', C.colorePrimario);
+document.documentElement.style.setProperty('--s', C.coloreSecondario);
+document.querySelector('meta[name=theme-color]').content = C.colorePrimario;
+$('#logo').src = C.stemma;
+$('#tn').textContent = C.nome;
+document.title = C.nome + ' · Convocazioni';
+$('#p-r').innerHTML = RUOLI.map(r => `<option>${r}</option>`).join('');
+
+/* ---- Navigazione ---- */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + b.dataset.t));
+  scrollTo(0, 0);
+});
+
+/* ---- Convocazione ---- */
+function bindMatch() {
+  document.querySelectorAll('[data-k]').forEach(el => el.value = state.match[el.dataset.k] || '');
+  setLuogo(state.match.luogo, false);
+}
+function setLuogo(v, save = true) {
+  state.match.luogo = v;
+  if (save) saveState();
+  document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === v));
+}
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state.match[el.dataset.k] = el.value; saveState(); }));
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLuogo(b.dataset.l));
+
+function renderPlayers() {
+  const box = $('#plist');
+  if (!state.roster.length) {
+    box.innerHTML = '<p class="empty">La rosa è vuota. Aggiungi i giocatori dalla scheda Rosa, oppure caricala dalle Impostazioni.</p>';
+  } else {
+    let h = '', r = '';
+    sorted().forEach(p => {
+      if (p.ruolo !== r) { r = p.ruolo; h += `<div class="rh">${PLUR(r)}</div>`; }
+      h += `<label class="pl"><input type="checkbox" data-id="${p.id}" ${state.match.convocati.includes(p.id) ? 'checked' : ''}><span>${esc(p.cognome)} ${esc(p.nome)}</span></label>`;
+    });
+    box.innerHTML = h;
+  }
+  $('#cnt').textContent = selected().length;
+}
+$('#plist').addEventListener('change', e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const c = state.match.convocati;
+  if (e.target.checked) { if (!c.includes(id)) c.push(id); } else state.match.convocati = c.filter(x => x !== id);
+  saveState(); $('#cnt').textContent = selected().length;
+});
+$('#newc').onclick = () => {
+  if (!confirm('Cancellare i dati della convocazione attuale?')) return;
+  state.match = emptyMatch(); saveState(); bindMatch(); renderPlayers();
+};
+
+/* ---- Rosa ---- */
+let editId = null;
+function renderRoster() {
+  $('#rcnt').textContent = state.roster.length;
+  $('#rlist').innerHTML = sorted().map(p => `<div class="pl"><div style="flex:1;min-width:0"><b>${esc(p.cognome)} ${esc(p.nome)}</b><div class="mut">${esc(p.ruolo)}</div></div>
+    <button class="mini" data-e="${p.id}" aria-label="Modifica ${esc(p.cognome)}">✏️</button><button class="mini" data-d="${p.id}" aria-label="Elimina ${esc(p.cognome)}">🗑️</button></div>`).join('')
+    || '<p class="empty">Ancora nessun giocatore.</p>';
+}
+function resetForm() {
+  editId = null; $('#pf').reset();
+  $('#pf-t').textContent = 'Aggiungi giocatore'; $('#pf-ok').textContent = 'Aggiungi alla rosa'; $('#pf-no').hidden = true;
+}
+$('#pf').onsubmit = e => {
+  e.preventDefault();
+  const d = { nome: $('#p-n').value.trim(), cognome: $('#p-c').value.trim(), ruolo: $('#p-r').value };
+  if (!d.nome || !d.cognome) return;
+  if (editId) Object.assign(state.roster.find(p => p.id === editId), d);
+  else state.roster.push({ id: uid(), ...d });
+  saveState(); resetForm(); renderRoster(); renderPlayers();
+  $('#p-n').focus();
+};
+$('#pf-no').onclick = resetForm;
+$('#rlist').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.e) {
+    const p = state.roster.find(x => x.id === b.dataset.e); editId = p.id;
+    $('#p-n').value = p.nome; $('#p-c').value = p.cognome; $('#p-r').value = p.ruolo;
+    $('#pf-t').textContent = 'Modifica giocatore'; $('#pf-ok').textContent = 'Salva modifiche'; $('#pf-no').hidden = false;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (b.dataset.d) {
+    const p = state.roster.find(x => x.id === b.dataset.d);
+    if (!confirm(`Eliminare ${p.nome} ${p.cognome} dalla rosa?`)) return;
+    state.roster = state.roster.filter(x => x.id !== p.id);
+    state.match.convocati = state.match.convocati.filter(x => x !== p.id);
+    if (editId === p.id) resetForm();
+    saveState(); renderRoster(); renderPlayers();
+  }
+});
+
+/* ---- Impostazioni: caricamento e salvataggio della rosa ---- */
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'giocatore';
+
+// Valida i dati (formato di roster.json), chiede conferma e sostituisce la rosa.
+function applyRoster(data, origine) {
+  const arr = Array.isArray(data) ? data : data && data.giocatori;
+  if (!Array.isArray(arr) || !arr.length) return toast('Il file non contiene una rosa valida');
+  const seen = {}, roster = [], bad = [];
+  arr.forEach(p => {
+    p = p || {};
+    const nome = String(p.nome || '').trim(), cognome = String(p.cognome || '').trim();
+    const ruolo = RUOLI.find(r => r.toLowerCase() === String(p.ruolo || '').trim().toLowerCase());
+    if (!nome || !cognome || !ruolo) { bad.push((nome + ' ' + cognome).trim() || '(senza nome)'); return; }
+    let id = slug(cognome + ' ' + nome); seen[id] = (seen[id] || 0) + 1; if (seen[id] > 1) id += '-' + seen[id];
+    roster.push({ id, nome, cognome, ruolo });
+  });
+  if (bad.length) return toast('Controlla nome, cognome e ruolo di: ' + bad.slice(0, 3).join(', '));
+  if (!confirm(`Sostituire la rosa attuale (${state.roster.length} giocatori) con quella ${origine} (${roster.length})?`)) return;
+  state.roster = roster;
+  state.match.convocati = state.match.convocati.filter(id => roster.some(p => p.id === id));
+  saveState(); resetForm(); renderRoster(); renderPlayers();
+  toast(`Rosa aggiornata (${roster.length} giocatori)`);
+}
+
+$('#loadr').onclick = async () => {
+  let data;
+  try {
+    const r = await fetch('roster.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) { return toast('Non riesco a leggere roster.json (sei offline?)'); }
+  applyRoster(data, 'del sito');
+};
+
+$('#saver').onclick = () => {
+  if (!state.roster.length) return toast('La rosa è vuota: niente da salvare');
+  const out = { giocatori: sorted().map(({ nome, cognome, ruolo }) => ({ nome, cognome, ruolo })) };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+  a.download = `roster-${new Date().toLocaleDateString('sv-SE')}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+$('#loadf').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let data;
+  try { data = JSON.parse(await f.text()); } catch (err) { return toast('Il file non è un JSON valido'); }
+  applyRoster(data, 'del file');
+};
+
+/* ---- Aggiornamento interfaccia ---- */
+function refreshAll() { bindMatch(); renderPlayers(); renderRoster(); }
+
+/* ---- Immagine della convocazione (canvas 1080×1350) ---- */
+const F = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+const font = (sz, w = '700') => `${w} ${sz}px ${F}`;
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+const shade = (h, f) => '#' + h.replace('#', '').match(/../g).map(v => {
+  v = parseInt(v, 16); v = Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f);
+  return Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
+}).join('');
+function fit(x, t, w, sz, wt = '700') { do { x.font = font(sz, wt); sz -= 2; } while (x.measureText(t).width > w && sz > 14); }
+function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function fmtData(d) {
+  const [y, m, g] = d.split('-').map(Number);
+  return new Date(y, m - 1, g).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+}
+
+async function draw() {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), P = C.colorePrimario, S = C.coloreSecondario, m = state.match;
+  const img = await loadImg(C.stemma), list = selected();
+
+  const g = x.createLinearGradient(0, 0, W * .6, H); g.addColorStop(0, P); g.addColorStop(1, shade(P, -.5));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .07; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(W * .5, 0); x.lineTo(W, 0); x.lineTo(W, H * .5); x.closePath(); x.fill(); x.globalAlpha = 1;
+
+  // intestazione
+  if (img) { const k = Math.min(190 / img.width, 190 / img.height); x.drawImage(img, 60, 50, img.width * k, img.height * k); }
+  x.fillStyle = '#fff'; fit(x, C.nome.toUpperCase(), 700, 58); x.fillText(C.nome.toUpperCase(), 290, 135);
+  x.fillStyle = S; x.font = font(38, '600'); x.fillText('Convocazione', 290, 192);
+  x.fillRect(0, 262, W, 8);
+
+  // partita
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = font(28, '500'); x.fillText('Avversario', 60, 328);
+  x.fillStyle = '#fff'; fit(x, m.avversario.trim(), 960, 84); x.fillText(m.avversario.trim(), 60, 412);
+  const luogo = m.luogo === 'casa' ? 'IN CASA' : 'FUORI CASA';
+  x.font = font(30); const pw = x.measureText(luogo).width + 52;
+  x.fillStyle = S; rr(x, 60, 442, pw, 56, 28); x.fill();
+  x.fillStyle = P; x.textBaseline = 'middle'; x.fillText(luogo, 86, 471); x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; fit(x, fmtData(m.data), 960 - pw - 24, 36, '600'); x.fillText(fmtData(m.data), 60 + pw + 24, 483);
+
+  [['Ritrovo', m.ritrovo, 60], ['Inizio partita', m.inizio, 550]].forEach(([l, v, bx]) => {
+    x.fillStyle = 'rgba(255,255,255,.13)'; rr(x, bx, 526, 470, 112, 20); x.fill();
+    x.fillStyle = S; x.font = font(26, '600'); x.fillText(l, bx + 28, 565);
+    x.fillStyle = '#fff'; x.font = font(58); x.fillText(v || '—', bx + 28, 620);
+  });
+  if (m.indirizzo.trim()) {
+    x.fillStyle = 'rgba(255,255,255,.88)'; fit(x, 'Campo: ' + m.indirizzo.trim(), 960, 30, '500');
+    x.fillText('Campo: ' + m.indirizzo.trim(), 60, 686);
+  }
+
+  // elenco
+  x.fillStyle = S; x.font = font(34); x.fillText(`Convocati (${list.length})`, 60, 758);
+  x.globalAlpha = .5; x.fillRect(60, 774, 960, 3); x.globalAlpha = 1;
+  const top = 796, rows = Math.ceil(list.length / 2), rh = Math.min(60, 490 / rows);
+  list.forEach((p, i) => {
+    const col = Math.floor(i / rows), ry = top + (i % rows) * rh, cx = 60 + col * 500;
+    const ph = rh * .64, py = ry + (rh - ph) / 2;
+    x.fillStyle = S; rr(x, cx, py, 68, ph, ph / 2); x.fill();
+    x.fillStyle = P; x.font = font(ph * .52); x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(AB[p.ruolo], cx + 34, py + ph / 2 + 1);
+    x.textAlign = 'left'; x.fillStyle = '#fff'; fit(x, `${p.cognome} ${p.nome}`, 390, Math.round(rh * .52), '600');
+    x.fillText(`${p.cognome} ${p.nome}`, cx + 86, py + ph / 2 + 1); x.textBaseline = 'alphabetic';
+  });
+  x.fillStyle = S; x.fillRect(0, 1334, W, 16);
+  return new Promise(r => cv.toBlob(r, 'image/png'));
+}
+
+let objUrl = null;
+$('#gen').onclick = async () => {
+  const m = state.match, miss = [];
+  if (!m.avversario.trim()) miss.push('avversario');
+  if (!m.data) miss.push('data');
+  if (!selected().length) miss.push('almeno un convocato');
+  if (miss.length) return toast('Manca: ' + miss.join(', '));
+  const blob = await draw();
+  if (objUrl) URL.revokeObjectURL(objUrl);
+  objUrl = URL.createObjectURL(blob);
+  $('#prev').src = objUrl;
+  const a = $('#dl'); a.href = objUrl; a.download = `convocazione-${m.data}.png`;
+  $('#modal').style.display = 'flex';
+};
+$('#close').onclick = () => $('#modal').style.display = 'none';
+
+refreshAll();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
