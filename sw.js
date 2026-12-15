@@ -1,5 +1,5 @@
 // Network-first: online prende sempre l'ultima versione (e la salva), offline usa la cache.
-const V = 'convocazioni-v2';
+const V = 'convocazioni-v3';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.json', 'roster.json',
   'icons/crest.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
